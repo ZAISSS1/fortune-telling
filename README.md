@@ -10,8 +10,13 @@
 | [2030_庚戌.md](2030_庚戌.md) | 2030 逐月注意事項與破解（42 歲） |
 | [2031_辛亥.md](2031_辛亥.md) | 2031 逐月注意事項與破解（43 歲） |
 | [2032_壬子.md](2032_壬子.md) | 2032 逐月注意事項與破解（44 歲，至 2033/1/5） |
-| [scripts/gen.py](scripts/gen.py) | 產生 2028–2032 逐月表的程式（lunar_python 排盤） |
+| [daily/](daily/) | **每日黃曆** 2026-12-07 至 2033-01-18，每年一個 CSV（等級、風險、先破解、漏洞、通書宜忌、交易節奏） |
+| [site/](site/) | 每日黃曆互動網頁原始檔 |
+| [scripts/daily.py](scripts/daily.py) | 每日推算引擎 |
+| [scripts/gen.py](scripts/gen.py) | 逐月表產生程式（lunar_python 排盤） |
 
 命盤：丁卯年、癸丑月、癸酉日、辛酉時（1988/1/19 17:30，男）。命理僅供參考與提醒。
 
-線上可編輯版本：https://claude.ai/artifact/Vt28uF59ph4rHramFH7M1X
+每日黃曆網頁：https://claude.ai/artifact/Q7BhiiXVGiYgtbk5VRpVuv
+
+線上可編輯文件：https://claude.ai/artifact/Vt28uF59ph4rHramFH7M1X

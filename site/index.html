@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日流年黃曆至45歲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 農民曆的直接、宜忌分明，專業但不神祕；IDEA: 個人化黃曆，一天一張；PICTURE: 今天的大張黃曆＋朱印；COLOUR: 白紙、朱紅、墨黑、青綠；TYPE: Noto Serif TC 標題＋Noto Sans TC 內文；LAYOUT: 今天→未來 14 天破解待辦→月曆＋當日詳情 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--paper:light-dark(#fbf7f0,#1c1a17);--ink:light-dark(#1b1b1b,#efe9df);--mute:light-dark(#5f5a52,#b5ad9f);--red:light-dark(#c8102e,#ff5a64);--redbg:light-dark(#fdecee,#3a1418);--green:light-dark(#0b7a53,#4fd19a);--greenbg:light-dark(#e8f6ef,#10291f);--amber:light-dark(#b26b00,#ffbf47);--line:light-dark(#e6dfd3,#34302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.seal{display:inline-grid;place-items:center;border-radius:6px;font:900 15px/1 "Noto Serif TC",serif;color:#fff;flex:none;width:2.4em;height:2.4em}
+.L-大凶{background:var(--red)}.L-凶{background:#e0602c}.L-平{background:#8a8378}.L-吉{background:#2f9a6a}.L-大吉{background:var(--green)}
+.tag{display:inline-grid;place-items:center;min-width:1.9em;height:1.9em;padding:0 4px;border-radius:5px;color:#fff;font:900 14px/1 "Noto Serif TC",serif;flex:none}
+.t-po{background:var(--red)}.t-ji{background:var(--ink);color:var(--bg)}.t-yi{background:var(--green)}.t-tr{background:var(--amber)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff}
+.top h1{margin:0;font-size:clamp(30px,5vw,50px);line-height:1.08;text-wrap:balance}
+.top p{margin:.5em 0 0;max-width:66ch;opacity:.95}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:4px 12px;font-size:14px}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <h1>每日流年黃曆：能破解先破解</h1>
+    <p>2026/12/7 到 45 歲生日前（2033/1/18），共 2,235 天逐日推算。每個凶日都會在前 1–3 天內，挑一個通書宜做該事、本身不凶的日子，排好「先破解」。吉日另外標出可以出手的漏洞。</p>
+    <div class="pills"><span class="pill">本命：丁卯・癸丑・癸酉・辛酉</span><span class="pill">日主癸水，身強，喜火木、忌金水</span><span class="pill">大運 己酉（至 2032/6/18）→ 戊申</span></div>
+  </div>
+</header>
+
+<style>
+.today{background:var(--paper);border-bottom:1px solid var(--line)}
+.sheet{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.date{border:3px solid var(--ink);border-radius:10px;padding:16px 14px;text-align:center;background:var(--bg)}
+.date .k{font-size:14px;color:var(--mute)}
+.date .big{font:900 clamp(40px,6vw,64px)/1 "Noto Serif TC",serif;margin:6px 0}
+.date .gz{font:900 22px/1.2 "Noto Serif TC",serif}
+.date .seal{width:3.4em;height:3.4em;font-size:22px;margin-top:10px}
+.blocks{display:grid;gap:12px}
+.blk{border-radius:10px;padding:12px 16px;border-left:6px solid}
+.blk h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:10px}
+.blk ul{margin:0;padding-left:1.2em}.blk li+li{margin-top:4px}
+.po{background:var(--redbg);border-color:var(--red)}.po li{font-weight:700;color:var(--red)}
+.ji{background:var(--bg);border-color:var(--ink)}
+.yi{background:var(--greenbg);border-color:var(--green)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;font-size:14px}
+.meta div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.meta b{display:block;color:var(--mute);font-weight:700;font-size:13px}
+@media(max-width:600px){.sheet{grid-template-columns:1fr}.date{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:start}.date .big{font-size:44px}.date .seal{margin:0}}
+</style>
+<section class="band today" aria-labelledby="th">
+  <div class="wrap">
+    <h2 id="th" style="margin:0 0 14px;font-size:24px">今天</h2>
+    <div id="today" class="sheet"><p>載入中…</p></div>
+  </div>
+</section>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin:12px 0 18px}
+.strip button{border:0;border-radius:8px;padding:8px 2px;color:#fff;min-height:64px;display:grid;gap:2px;place-items:center;font-size:13px}
+.strip button b{font:900 18px/1 "Noto Serif TC",serif}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo li{display:flex;gap:10px;align-items:flex-start;background:var(--redbg);border-radius:8px;padding:10px 12px;color:var(--red);font-weight:700}
+.todo time{flex:none;min-width:6.5em;color:var(--ink)}
+@media(max-width:700px){.strip{grid-template-columns:repeat(7,minmax(0,1fr))}}
+</style>
+<section class="band" aria-labelledby="nh">
+  <div class="wrap">
+    <h2 id="nh" style="margin:0;font-size:24px">未來 14 天</h2>
+    <div class="strip" id="strip"></div>
+    <h3 style="margin:0 0 8px;font-size:18px"><span class="tag t-po">破</span> 先破解待辦</h3>
+    <ul class="todo" id="todo"></ul>
+  </div>
+</section>
+
+<style>
+.cal{background:var(--paper);border-top:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.nav button,.nav select{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.nav h2{margin:0 auto 0 0;font-size:24px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center}.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.grid .h{text-align:center;font-size:13px;color:var(--mute);padding:4px 0}
+.cell{border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:86px;padding:6px;text-align:start;display:grid;align-content:start;gap:2px;position:relative}
+.cell .n{font:900 18px/1 "Noto Serif TC",serif}
+.cell .g{font-size:13px}.cell .s{font-size:12px;color:var(--mute)}
+.cell .bar{position:absolute;left:0;right:0;bottom:0;height:5px;border-radius:0 0 7px 7px}
+.cell .po{position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:4px;background:var(--red);color:#fff;font:900 12px/20px "Noto Serif TC",serif;text-align:center}
+.cell.sel{outline:3px solid var(--ink)}.cell.now{box-shadow:inset 0 0 0 2px var(--red)}
+.cell.off{visibility:hidden}
+#detail{margin-top:18px}
+@media(max-width:600px){.cell{min-height:58px;padding:4px}.cell .s{display:none}.cell .g{font-size:11px}.cell .n{font-size:15px}}
+</style>
+<section class="band cal" aria-labelledby="mh">
+  <div class="wrap">
+    <div class="nav"><h2 id="mh">月曆</h2><button id="prev" aria-label="上個月">‹ 上月</button><select id="ym" aria-label="選擇月份"></select><button id="next" aria-label="下個月">下月 ›</button><button id="gotoday">今天</button></div>
+    <div class="legend"><span><i class="L-大凶"></i>大凶</span><span><i class="L-凶"></i>凶</span><span><i class="L-平"></i>平</span><span><i class="L-吉"></i>吉</span><span><i class="L-大吉"></i>大吉</span><span><i style="background:var(--red)"></i>右上「破」＝當天要先做破解</span></div>
+    <div class="grid" id="grid"></div>
+    <div id="detail" class="sheet"></div>
+  </div>
+</section>
+
+<style>
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer p{max-width:80ch;margin:.45em 0}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <p><b>計算方法：</b>個人分數＝日干支五行喜忌（喜火木、忌金水）＋日支對本命四柱的沖刑害破合（日柱權重最高，其次月、時、年）＋日支沖大運、歲破（沖流年）、月破（沖流月）＋日干對本命天干的合沖（如丁癸沖、戊癸合）＋通書黃道黑道與建除十二值星。</p>
+    <p><b>等級：</b>2,235 天的相對排名：最差 6% 為大凶、再 16% 為凶、中間 48% 為平、22% 為吉、最好 8% 為大吉。</p>
+    <p><b>先破解：</b>凶日前 1–3 天內，排除凶日與通書忌該事的日子，選「通書宜該事」且分數最高的一天。捐血與洗牙各至少間隔 12 週，其餘大凶血光日改刮痧或拔罐。交易次數為命理節奏參考，以你自己的停損紀律為準。</p>
+    <p>命理只當參考與提醒，真正降低風險的是停損、合約與健康檢查。</p>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C={'大凶':'var(--red)','凶':'#e0602c','平':'#8a8378','吉':'#2f9a6a','大吉':'var(--green)'};
+const SEAL={'大凶':'凶','凶':'慎','平':'平','吉':'吉','大吉':'吉'};
+const cache={},loading={};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const now=new Date();let todayIso=iso(now);
+const FIRST='2026-12-07',LAST='2033-01-18';
+if(todayIso<FIRST)todayIso=FIRST;if(todayIso>LAST)todayIso=LAST;
+let ym=todayIso.slice(0,7),sel=todayIso;
+const md=s=>`${+s.slice(5,7)}/${+s.slice(8,10)}`;
+
+function loadYear(y){
+  if(cache[y])return Promise.resolve(cache[y]);
+  if(loading[y])return loading[y];
+  return loading[y]=fetch(`d${y}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{const m={};a.forEach(x=>m[x.d]=x);return cache[y]=m}).catch(()=>cache[y]={});
+}
+const get=d=>(cache[d.slice(0,4)]||{})[d];
+
+function sheetHTML(x,label){
+  if(!x)return '<p>這一天不在推算範圍內。</p>';
+  const fix=x.fix.length?x.fix.map(f=>`<li>${esc(f)}</li>`).join(''):'<li style="color:var(--mute);font-weight:400">今天沒有排定的破解</li>';
+  const risk=[...x.neg].map(n=>`<li>${esc(n)}</li>`).join('')||'<li>無明顯沖刑</li>';
+  return `<div class="date"><div><div class="k">${esc(label||'')}${esc(x.d.slice(0,4))} 年・星期${esc(x.w)}</div><div class="big">${md(x.d)}</div><div class="k">農曆${esc(x.nl)}</div></div><div><div class="gz">${esc(x.gz)}日</div><div class="k">${esc(x.ss)}・${esc(x.zx)}日・${esc(x.ts)}${esc(x.hd)}</div></div><span class="seal L-${esc(x.lv)}" title="${esc(x.lv)}">${esc(SEAL[x.lv])}</span></div>
+  <div class="blocks">
+    <div class="blk po"><h3><span class="tag t-po">破</span>今天先做的破解</h3><ul>${fix}</ul>${x.sched?`<p style="margin:8px 0 0;font-weight:700;color:var(--red)">本日為${esc(x.lv)}：${esc(x.sched)}</p>`:''}</div>
+    <div class="blk ji"><h3><span class="tag t-ji">忌</span>今天的風險（${esc(x.lv)}）</h3><ul>${risk}</ul>${x.onday?`<p style="margin:8px 0 0"><b>當天做法：</b>${esc(x.onday)}</p>`:''}</div>
+    ${x.loop?`<div class="blk yi"><h3><span class="tag t-yi">宜</span>漏洞：可以出手</h3><ul><li>${esc(x.loop)}</li>${x.pos.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`:''}
+    <div class="meta">
+      <div><b>通書宜</b>${esc(x.yi.join('、')||'—')}</div>
+      <div><b>通書忌</b>${esc(x.ji.join('、')||'—')}</div>
+      <div><b>沖煞・財神方位</b>${esc(x.chong)}・財神${esc(x.cai)}</div>
+      <div><b><span class="tag t-tr" style="height:1.4em;font-size:12px">交易</span> 節奏</b>${esc(x.trade)}</div>
+      <div><b>流年・流月・大運</b>${esc(x.yz)}年・${esc(x.mz)}月・${esc(x.dy)}運</div>
+    </div>
+  </div>`;
+}
+
+function addDays(s,n){const d=new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));d.setDate(d.getDate()+n);return iso(d)}
+
+function renderTop(){
+  document.getElementById('today').innerHTML=sheetHTML(get(todayIso),todayIso===iso(now)?'':'範圍邊界・');
+  const ds=[...Array(14)].map((_,i)=>addDays(todayIso,i)).filter(d=>d<=LAST);
+  document.getElementById('strip').innerHTML=ds.map(d=>{const x=get(d);if(!x)return'';return `<button style="background:${C[x.lv]}" data-go="${d}" aria-label="${md(d)} ${x.lv}"><span>${md(d)}(${esc(x.w)})</span><b>${esc(x.gz)}</b><span>${esc(x.lv)}${x.fix.length?'・破':''}</span></button>`}).join('');
+  const todo=[];ds.forEach(d=>{const x=get(d);x&&x.fix.forEach(f=>todo.push([d,x,f]))});
+  document.getElementById('todo').innerHTML=todo.map(([d,x,f])=>`<li><time datetime="${d}">${md(d)}(${esc(x.w)})</time><span>${esc(f)}</span></li>`).join('')||'<li style="background:var(--greenbg);color:var(--green)">未來 14 天沒有需要預先破解的日子</li>';
+}
+
+function months(){const out=[];let y=2026,m=12;while(`${y}-${pad(m)}`<=LAST.slice(0,7)){out.push(`${y}-${pad(m)}`);m++;if(m>12){m=1;y++}}return out}
+const MS=months();
+
+function renderMonth(){
+  const [y,m]=ym.split('-').map(Number);
+  document.getElementById('ym').innerHTML=MS.map(k=>`<option value="${k}"${k===ym?' selected':''}>${k.replace('-',' 年 ')} 月</option>`).join('');
+  document.getElementById('prev').disabled=ym===MS[0];document.getElementById('next').disabled=ym===MS[MS.length-1];
+  loadYear(y).then(()=>{
+    const first=new Date(y,m-1,1),dim=new Date(y,m,0).getDate(),lead=first.getDay();
+    let h=['日','一','二','三','四','五','六'].map(w=>`<div class="h">${w}</div>`).join('');
+    for(let i=0;i<lead;i++)h+='<div class="cell off" aria-hidden="true"></div>';
+    for(let d=1;d<=dim;d++){
+      const k=`${y}-${pad(m)}-${pad(d)}`,x=get(k);
+      if(!x){h+=`<div class="cell" style="opacity:.35"><span class="n">${d}</span></div>`;continue}
+      h+=`<button class="cell${k===sel?' sel':''}${k===todayIso?' now':''}" data-go="${k}" aria-label="${m}/${d} ${x.gz} ${x.lv}"><span class="n">${d}</span><span class="g">${esc(x.gz)}</span><span class="s">${esc(x.lv)}・${esc(x.zx)}</span>${x.fix.length?'<span class="po">破</span>':''}<span class="bar" style="background:${C[x.lv]}"></span></button>`;
+    }
+    document.getElementById('grid').innerHTML=h;
+    document.getElementById('detail').innerHTML=sel.slice(0,7)===ym?sheetHTML(get(sel)):'<p style="color:var(--mute)">點月曆上的任一天看詳情。</p>';
+  });
+}
+
+function go(d){sel=d;ym=d.slice(0,7);loadYear(+d.slice(0,4)).then(()=>{renderMonth();document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'})})}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)go(b.dataset.go);
+  else if(b.id==='prev'){ym=MS[Math.max(0,MS.indexOf(ym)-1)];renderMonth()}
+  else if(b.id==='next'){ym=MS[Math.min(MS.length-1,MS.indexOf(ym)+1)];renderMonth()}
+  else if(b.id==='gotoday')go(todayIso);
+});
+document.getElementById('ym').addEventListener('change',e=>{ym=e.target.value;renderMonth()});
+
+const y0=+todayIso.slice(0,4),y1=+addDays(todayIso,14).slice(0,4);
+Promise.all([loadYear(y0),loadYear(y1)]).then(()=>{renderTop();renderMonth()});
+}
+</script>
+</body>
+</html>
